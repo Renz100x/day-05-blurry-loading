@@ -1,0 +1,61 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #111827;
+}
+
+.loading-screen {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.loading-screen__bg {
+  position: absolute;
+  inset: -35px;
+  background-image: url("assets/images/landscape.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  filter: blur(30px);
+  will-change: filter;
+  z-index: 1;
+}
+
+.loading-screen__text {
+  position: relative;
+  z-index: 2;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+  user-select: none;
+  opacity: 1;
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-screen__bg {
+    filter: blur(0);
+  }
+
+  .loading-screen__text {
+    opacity: 0;
+  }
+}
